@@ -1,0 +1,60 @@
+35/832.json: saved 5 rows, live 5 rows, common 5, cells differing 0
+352/831.json: saved 4 rows, live 7 rows, common 4, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4100', '3943'), ('2026-08-02', 'r_avgPrice', '48', '47')]
+346/945.json: saved 6 rows, live 9 rows, common 6, cells differing 0
+57/833.json: saved 15 rows, live 18 rows, common 15, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4250', '3950'), ('2026-08-02', 'r_avgPrice', '48', '45')]
+21/831.json: saved 13 rows, live 16 rows, common 13, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4210', '3975'), ('2026-08-02', 'r_avgPrice', '48', '46')]
+26/942.json: saved 2 rows, live 2 rows, common 2, cells differing 0
+348/831.json: saved 5 rows, live 8 rows, common 5, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4400', '4140'), ('2026-08-02', 'r_avgPrice', '50', '47')]
+23/945.json: saved 15 rows, live 18 rows, common 15, cells differing 1 e.g. [('2026-08-02', 'w_avgPrice', '2125', '2103')]
+81/832.json: saved 2 rows, live 2 rows, common 2, cells differing 0
+35/945.json: saved 15 rows, live 18 rows, common 15, cells differing 1 e.g. [('2026-08-02', 'w_avgPrice', '2150', '2118')]
+327/831.json: saved 8 rows, live 11 rows, common 8, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4320', '4183'), ('2026-08-02', 'r_avgPrice', '50', '48')]
+345/831.json: saved 2 rows, live 5 rows, common 2, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4317', '4233'), ('2026-08-02', 'r_avgPrice', '49', '48')]
+28/943.json: saved 15 rows, live 18 rows, common 15, cells differing 1 e.g. [('2026-08-02', 'w_avgPrice', '1772', '1707')]
+125/947.json: saved 7 rows, live 10 rows, common 7, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '2180', '2100'), ('2026-08-02', 'r_avgPrice', '29', '28')]
+34/947.json: saved 2 rows, live 2 rows, common 2, cells differing 0
+207/946.json: saved 1 rows, live 1 rows, common 1, cells differing 0
+31/945.json: saved 9 rows, live 12 rows, common 8, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '1595', '1570'), ('2026-08-02', 'r_avgPrice', '20', '19')]
+377/947.json: saved 6 rows, live 9 rows, common 6, cells differing 1 e.g. [('2026-08-02', 'w_avgPrice', '2300', '2260')]
+33/831.json: saved 15 rows, live 18 rows, common 15, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4545', '4405'), ('2026-08-02', 'r_avgPrice', '50', '49')]
+119/944.json: saved 9 rows, live 9 rows, common 9, cells differing 0
+4/831.json: saved 13 rows, live 16 rows, common 13, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4472', '4205'), ('2026-08-02', 'r_avgPrice', '57', '55')]
+326/947.json: saved 9 rows, live 12 rows, common 9, cells differing 0
+349/942.json: saved 1 rows, live 4 rows, common 1, cells differing 1 e.g. [('2026-08-03', 'w_avgPrice', '3494', '3497')]
+325/831.json: saved 9 rows, live 12 rows, common 9, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4700', '4475'), ('2026-08-02', 'r_avgPrice', '55', '53')]
+20/831.json: saved 2 rows, live 2 rows, common 2, cells differing 0
+327/947.json: saved 8 rows, live 11 rows, common 8, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '1900', '1875'), ('2026-08-02', 'r_avgPrice', '24', '23')]
+115/947.json: saved 7 rows, live 10 rows, common 7, cells differing 0
+52/947.json: saved 15 rows, live 18 rows, common 15, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '2450', '2288'), ('2026-08-02', 'r_avgPrice', '29', '28')]
+34/945.json: saved 15 rows, live 18 rows, common 15, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '2250', '2218'), ('2026-08-02', 'r_avgPrice', '25', '24')]
+384/946.json: saved 1 rows, live 3 rows, common 1, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '2036', '1974'), ('2026-08-02', 'r_avgPrice', '26', '25')]
+352/943.json: saved 6 rows, live 9 rows, common 6, cells differing 0
+24/832.json: saved 6 rows, live 6 rows, common 6, cells differing 0
+340/943.json: saved 2 rows, live 5 rows, common 1, cells differing 0
+360/945.json: saved 6 rows, live 9 rows, common 6, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '2550', '2445'), ('2026-08-02', 'r_avgPrice', '31', '29')]
+380/945.json: saved 5 rows, live 8 rows, common 5, cells differing 0
+116/942.json: saved 8 rows, live 8 rows, common 8, cells differing 0
+8/832.json: saved 1 rows, live 1 rows, common 1, cells differing 0
+383/831.json: saved 4 rows, live 7 rows, common 4, cells differing 2 e.g. [('2026-08-02', 'w_avgPrice', '4530', '4273'), ('2026-08-02', 'r_avgPrice', '48', '46')]
+30/944.json: saved 7 rows, live 7 rows, common 7, cells differing 0
+329/943.json: saved 2 rows, live 2 rows, common 2, cells differing 0
+
+SUMMARY: 40 saved responses re-requested live; 18 identical in every compared field; 281 price rows compared.
+
+Cells compared (rows present in both): 2248
+Differing cells by field:
+                               sum  size
+field                                   
+cpi_market_commodity_price_id    0   281
+price_date                       0   281
+r_avgPrice                      17   281
+r_highestPrice                   0   281
+r_lowestPrice                    0   281
+w_avgPrice                      22   281
+w_highestPrice                   0   281
+w_lowestPrice                    0   281
+Differing cells by price month:
+date
+2026-08    39
+Rows saved but no longer returned by the server: 2 [['31/945.json', '2025-06-15'], ['340/943.json', '2026-07-16']]
+Rows returned live but not in saved file, by month: {'2026-09': 28, '2026-11': 28, '2026-10': 27, '2025-06': 1, '2026-07': 1}
