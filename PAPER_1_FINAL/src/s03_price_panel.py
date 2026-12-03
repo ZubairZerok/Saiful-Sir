@@ -7,7 +7,7 @@ Sources
 * MOA REST API, 2025-06 .. 2026-08: the FULL_FLAGGED tier file of the Steps 4-11 audit
   (identical rows to the API part of the expanded master, plus the audited quality flags).
 
-Cleaning (historical segment; the API segment re-uses the audited ELIGIBLE_* flags)
+Cleaning - identical rules for the historical and the API segment
 -----------------------------------------------------------------------------------
 Row-level flags, nothing is imputed or interpolated:
   flag_unidentified_market  market or district name missing and not recoverable
@@ -119,72 +119,66 @@ def run_flag(panel):
     return (size >= STRICT_MIN_RUN).reindex(panel.index)
 
 
-def main():
-    log = ["# Step 3 - price panel construction log", ""]
-    h = load_historical(log)
-    h, flags = flag_rows(h, log)
-    acct = h.groupby("price_type")[flags + ["flag_outlier_level_iqr", "primary"]].sum().T
-    acct.loc["rows"] = h.groupby("price_type").size()
-    acct.to_csv(INTER / "cleaning_flag_counts_historical.csv")
-    log += ["", "Historical row-level flag counts (rows can carry several flags):", "```", acct.to_string(), "```"]
-    lv = h[(h.price_type == "wholesale") & h.flag_outlier_level_iqr & h.primary]
-    log.append(f"Literal pooled-IQR rule would delete {len(lv):,} otherwise valid wholesale rows; "
-               f"{(lv.ym.str[:4].isin(['2019', '2020'])).mean():.0%} of them fall in 2019-2020 (onion price crisis). "
-               "It is therefore kept as a diagnostic flag and used only in a robustness check.")
-    h.to_csv(INTER / "price_rows_historical_flagged.csv", index=False)
-
-    # ---- historical: long -> wide (one row per market x commodity x month) ------------------
-    def wide(sub, pre):
-        s = sub[["market_key", "market_name", "gadm_name_2", "commodity_id", "ym", "low", "high", "mid_kg", "avg_kg",
-                 "primary", "basic_ok", "flag_outlier_level_iqr"]].copy()
-        return s.rename(columns={"low": f"{pre}_low", "high": f"{pre}_high", "mid_kg": f"price_{pre}_raw_mid_kg",
-                                 "avg_kg": f"price_{pre}_dam_avg_kg", "primary": f"{pre}_primary", "basic_ok": f"{pre}_basic_ok",
-                                 "flag_outlier_level_iqr": f"{pre}_flag_level_iqr"})
-    # rows with conflicting duplicate keys / unidentified markets cannot be placed in the panel
-    placeable = ~(h.flag_unidentified_market | h.flag_duplicate_conflict)
-    log.append(f"Historical rows not placeable in the panel (unidentified market or conflicting duplicate key): "
-               f"{int((~placeable).sum()):,}")
-    hw = wide(h[placeable & (h.price_type == "wholesale")], "wholesale")
-    hr = wide(h[placeable & (h.price_type == "retail")], "retail").drop(columns=["market_name", "gadm_name_2"])
-    hist = hw.merge(hr, on=KEY, how="left")
-    hist["source"] = "dam_web_historical"
-
-    # ---- API segment (audited tiers) ---------------------------------------------------------
+def load_api_long(log):
+    """API segment (2025-06..2026-08) reshaped to the same long format as the historical rows, so that
+    EXACTLY the same cleaning rules are applied to both sources (the earlier version re-used the Steps 4-11
+    audit flags, which used a different, fixed 15,000 BDT/quintal ceiling)."""
     a = pd.read_csv(API_FULL_FLAGGED, low_memory=False)
-    log += ["", f"API FULL_FLAGGED rows: {len(a):,}; ELIGIBLE_PRIMARY_ANALYSIS: {int(a.ELIGIBLE_PRIMARY_ANALYSIS.sum()):,}; "
-            f"ELIGIBLE_STRICT_SENSITIVITY: {int(a.ELIGIBLE_STRICT_SENSITIVITY.sum()):,}"]
+    log += ["", f"API FULL_FLAGGED rows: {len(a):,} (audit flags kept only for comparison: ELIGIBLE_PRIMARY_ANALYSIS "
+            f"{int(a.ELIGIBLE_PRIMARY_ANALYSIS.sum()):,})"]
     xa = pd.read_csv(RAW / "crosswalks" / "api_district_id_to_gadm.csv")
     a = a.merge(xa[["api_district_id", "gadm_name_2"]], left_on="district_id", right_on="api_district_id", how="left")
     assert a.gadm_name_2.notna().all(), "unmapped API district id"
     a["ym"] = a.price_date.str[:7]
     assert not a.duplicated(["market_id", "commodity_id", "ym"]).any()
-    api = pd.DataFrame({
-        "market_key": "A|" + a.market_id.astype(str), "market_name": a.market_name, "gadm_name_2": a.gadm_name_2,
-        "commodity_id": a.commodity_id, "ym": a.ym,
-        "wholesale_low": a.wholesale_price_low, "wholesale_high": a.wholesale_price_high,
-        "price_wholesale_raw_mid_kg": a.price_wholesale_raw_mid_kg, "price_wholesale_dam_avg_kg": a.price_wholesale_dam_avg_kg,
-        "wholesale_primary": a.ELIGIBLE_PRIMARY_ANALYSIS.astype(bool),
-        "wholesale_basic_ok": (a.wholesale_price_low > 0) & (a.wholesale_price_high > 0) & (a.wholesale_price_low <= a.wholesale_price_high),
-        "wholesale_flag_level_iqr": False,
-        "retail_low": a.retail_price_low, "retail_high": a.retail_price_high,
-        "price_retail_raw_mid_kg": a.price_retail_raw_mid_kg, "price_retail_dam_avg_kg": a.price_retail_dam_avg_kg,
-        "retail_primary": a.ELIGIBLE_PRIMARY_ANALYSIS.astype(bool) & (a.retail_price_low > 0) & (a.retail_price_high > 0),
-        "retail_basic_ok": (a.retail_price_low > 0) & (a.retail_price_high > 0) & (a.retail_price_low <= a.retail_price_high),
-        "retail_flag_level_iqr": False, "source": "moa_api",
-        "api_strict": a.ELIGIBLE_STRICT_SENSITIVITY.astype(bool)})
+    out = []
+    for pt, (lo, hi, av) in {"wholesale": ("wholesale_price_low", "wholesale_price_high", "wholesale_price_avg"),
+                             "retail": ("retail_price_low", "retail_price_high", "retail_price_avg")}.items():
+        out.append(pd.DataFrame({"market_key": "A|" + a.market_id.astype(str), "market_name": a.market_name,
+                                 "gadm_name_2": a.gadm_name_2, "commodity_id": a.commodity_id, "price_type": pt, "ym": a.ym,
+                                 "low": a[lo], "high": a[hi], "avg": a[av], "flag_unidentified_market": False,
+                                 "flag_duplicate_conflict": False, "audit_primary": a.ELIGIBLE_PRIMARY_ANALYSIS.astype(bool)}))
+    return pd.concat(out, ignore_index=True)
 
-    full = pd.concat([hist, api], ignore_index=True)
-    for c in ("retail_primary", "retail_basic_ok", "wholesale_basic_ok"):
+
+def main():
+    log = ["# Step 3 - price panel construction log", ""]
+    h = load_historical(log)
+    h["source"] = "dam_web_historical"
+    api = load_api_long(log)
+    api["source"] = "moa_api"
+    allrows = pd.concat([h, api], ignore_index=True)
+    allrows, flags = flag_rows(allrows, log)          # identical rules for both sources
+    acct = allrows.groupby(["source", "price_type"])[flags + ["flag_outlier_level_iqr", "primary"]].sum().T
+    acct.loc["rows"] = allrows.groupby(["source", "price_type"]).size()
+    acct.to_csv(INTER / "cleaning_flag_counts.csv")
+    log += ["", "Row-level flag counts by source and price type (rows can carry several flags):", "```", acct.to_string(), "```"]
+    aw = allrows[(allrows.source == "moa_api") & (allrows.price_type == "wholesale")]
+    agree = pd.crosstab(aw.primary, aw.audit_primary.astype(bool))
+    log += ["API wholesale rows - new uniform rule (rows) vs old Steps 4-11 audit flag (columns):", "```", agree.to_string(), "```"]
+    lv = allrows[(allrows.price_type == "wholesale") & allrows.flag_outlier_level_iqr & allrows.primary]
+    log.append(f"Literal pooled-IQR rule would delete {len(lv):,} otherwise valid wholesale rows; "
+               f"{(lv.ym.str[:4].isin(['2019', '2020'])).mean():.0%} of them fall in 2019-2020 (onion price crisis). "
+               "It is therefore kept as a diagnostic flag and used only in a robustness check.")
+    allrows.to_csv(INTER / "price_rows_flagged.csv", index=False)
+
+    def wide(sub, pre):
+        s = sub[["market_key", "market_name", "gadm_name_2", "commodity_id", "ym", "source", "low", "high", "mid_kg", "avg_kg",
+                 "primary", "basic_ok", "flag_outlier_level_iqr"]].copy()
+        return s.rename(columns={"low": f"{pre}_low", "high": f"{pre}_high", "mid_kg": f"price_{pre}_raw_mid_kg",
+                                 "avg_kg": f"price_{pre}_dam_avg_kg", "primary": f"{pre}_primary", "basic_ok": f"{pre}_basic_ok",
+                                 "flag_outlier_level_iqr": f"{pre}_flag_level_iqr"})
+    placeable = ~(allrows.flag_unidentified_market | allrows.flag_duplicate_conflict)
+    log.append(f"Rows not placeable in the panel (unidentified market or conflicting duplicate key): {int((~placeable).sum()):,}")
+    hw = wide(allrows[placeable & (allrows.price_type == "wholesale")], "wholesale")
+    hr = wide(allrows[placeable & (allrows.price_type == "retail")], "retail").drop(columns=["market_name", "gadm_name_2", "source"])
+    full = hw.merge(hr, on=KEY, how="left")
+    for c in ("retail_primary", "retail_basic_ok", "wholesale_basic_ok", "retail_flag_level_iqr"):
         full[c] = full[c].fillna(False).astype(bool)
     full["tier_primary"] = full.wholesale_primary.astype(bool)
     prim = full[full.tier_primary].copy()
-    strict = run_flag(prim)
     full["tier_strict"] = False
-    full.loc[prim.index, "tier_strict"] = strict.values
-    # API segment: keep the audited STRICT flag
-    is_api = full.source == "moa_api"
-    full.loc[is_api, "tier_strict"] = full.loc[is_api, "api_strict"].astype(bool)
-    full = full.drop(columns="api_strict")
+    full.loc[prim.index, "tier_strict"] = run_flag(prim).values     # same run rule for both sources
 
     full["commodity_name"] = full.commodity_id.map(lambda c: COMMODITIES[c][0])
     full["crop"] = full.commodity_id.map(lambda c: COMMODITIES[c][1])

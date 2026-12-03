@@ -1,0 +1,21 @@
+\begin{table}[htbp]\centering\small
+\caption{Table 4b. Additional checks after the supervisor stress test}\label{tab:table4b_stress_tests}
+\begin{tabular}{lccccccc}
+\toprule
+Specification & Term & Coef. & SE (district) & p & p (two-way) & N & Share non-zero \\
+\midrule
+S01\_window\_early & ph\_any\_win\_early & -0.0009 & 0.0019 & 0.659 & 0.718 & 34,286 & 0.716 \\
+S01\_window\_late & ph\_any\_win\_late & -0.0034* & 0.0018 & 0.068 & 0.178 & 34,286 & 0.606 \\
+S01\_window\_core & ph\_any\_win\_core & -0.0007 & 0.0022 & 0.758 & 0.832 & 34,286 & 0.444 \\
+S02\_long\_series\_markets & ph\_any & -0.0012 & 0.0018 & 0.509 & 0.611 & 32,834 & 0.686 \\
+S03\_crop\_level\_aggregation & ph\_any & -0.0012 & 0.0021 & 0.570 & 0.650 & 23,668 & 0.693 \\
+S04\_api\_month\_shifted & ph\_any & -0.0004 & 0.0017 & 0.810 & 0.862 & 34,286 & 0.679 \\
+S05\_reporting\_on\_exposure & ph\_any & -0.0007 & 0.0077 & 0.925 & 0.925 & 80,074 & 0.716 \\
+S06\_M2\_seasonal\_strict & ph\_excess\_rain & -0.0007 & 0.0029 & 0.811 & 0.816 & 23,796 & 0.409 \\
+S06\_M2\_seasonal\_strict & ph\_drought & -0.0062 & 0.0118 & 0.603 & 0.613 & 23,796 & 0.006 \\
+S06\_M2\_seasonal\_strict & ph\_heatwave & 0.0044 & 0.0041 & 0.288 & 0.332 & 23,796 & 0.306 \\
+S06\_M2\_seasonal\_strict & ph\_cold & -0.0047 & 0.0056 & 0.401 & 0.416 & 23,796 & 0.276 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Alternative crop-calendar windows, long-series markets only, one observation per market-crop-month, API month shift, selection into reporting, decomposed model with seasonal FE on the STRICT tier.\end{minipage}
+\end{table}

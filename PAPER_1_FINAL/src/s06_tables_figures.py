@@ -177,6 +177,25 @@ def tables(p, w, reg, tests):
            "standard errors clustered by district. 'Share non-zero' is the share of observations with a non-zero regressor.")
     rowtab("placebo", "table6_placebo_tests", "Table 6. Placebo tests",
            "P1: next season's exposure (strictly future weather). P2: imported varieties. P3: shocks in the off-season window. See text.")
+    rowtab("stress_test", "table4b_stress_tests", "Table 4b. Additional checks after the supervisor stress test",
+           "Alternative crop-calendar windows, long-series markets only, one observation per market-crop-month, API month shift, "
+           "selection into reporting, decomposed model with seasonal FE on the STRICT tier.")
+    mi = pd.read_csv(MODELS / "mice_results.csv")
+    mt = pd.DataFrame({"Model": mi.model, "Term": mi.term,
+                       "MICE coef.": mi.mi_coef.map("{:.4f}".format) + mi.mi_p.map(stars), "MICE SE": mi.mi_se.map("{:.4f}".format),
+                       "MICE p": mi.mi_p.map("{:.3f}".format), "Frac. missing info": mi.frac_missing_info.map("{:.3f}".format),
+                       "N (MICE)": mi.mi_n_obs.map("{:,}".format), "Complete-case coef.": mi.cc_coef.map("{:.4f}".format) + mi.cc_p.map(stars),
+                       "CC SE": mi.cc_se.map("{:.4f}".format), "N (CC)": mi.cc_n_obs.map("{:,}".format)})
+    mt.to_csv(TABLES / "table10_mice.csv", index=False)
+    latex_table(mt, TABLES / "table10_mice.tex", "Table 10. Multiple imputation (MICE, M = 20) versus complete-case estimates", "tab:mice",
+                "Short internal gaps (at most 3 consecutive months, in months when at least 10 markets reported the commodity) imputed by "
+                "chained equations; estimates pooled with Rubin's rules, Barnard-Rubin degrees of freedom. Same fixed effects and clustering as Table 2.")
+    sp = pd.read_csv(MODELS / "spatial_se_M1.csv")
+    sp.round(5).to_csv(TABLES / "table11_spatial_se.csv", index=False)
+    wv = pd.read_csv(MODELS / "weather_validation_summary.csv")
+    wv.round(3).to_csv(TABLES / "table12_weather_validation.csv", index=False)
+    latex_table(wv.round(3).astype(str), TABLES / "table12_weather_validation.tex", "Table 12. Gridded weather versus BMD station observations",
+                "tab:wval", "Monthly station values from NOAA GSOD daily records (35 stations); grid = district value of the station's district.")
     rowtab("heat_battery", "table8_heat_robustness", "Table 8. Robustness of the decomposed-shock model", "Variants of Table 2, col. 2.")
 
     # ------------------------------ Table 7: event study -----------------------------------

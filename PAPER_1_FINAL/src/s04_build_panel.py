@@ -27,6 +27,22 @@ SHOCKS = {  # exposure name -> monthly indicator column
     "ph_any_pct": "any_shock_pct",
 }
 OFF_WINDOW = [4, 5, 6, 7, 8, 9]
+# Alternative windows (sensitivity to the crop calendar: sowing and harvest dates differ by region and by onion type,
+# e.g. "murikata" onion is harvested Dec-Jan, "hali" onion Mar-Apr). Months listed in calendar order of the season;
+# months >= July belong to the season that ends in the following calendar year.
+ALT_WINDOWS = {
+    "early": {"onion": [9, 10, 11, 12, 1, 2], "potato": [9, 10, 11, 12, 1]},
+    "late": {"onion": [11, 12, 1, 2, 3, 4], "potato": [11, 12, 1, 2, 3]},
+    "core": {"onion": [12, 1, 2], "potato": [12, 1, 2]},
+}
+
+
+def window_count(w, crop, months, col="any_shock_15"):
+    s = w[w.month.isin(months)].copy()
+    s["season"] = np.where(s.month >= 7, s.year + 1, s.year)
+    g = s.groupby(["gadm_name_2", "season"])[col].agg(["sum", "size"]).reset_index()
+    g = g[g["size"] == len(months)]
+    return g.rename(columns={"sum": "v"})[["gadm_name_2", "season", "v"]].assign(crop=crop)
 
 
 def season_exposure(w):
@@ -56,6 +72,9 @@ def season_exposure(w):
     for c in e.columns:
         if c.startswith("ph_") and c in SHOCKS:
             e[c] = e[c].astype(float)
+    for nm, win in ALT_WINDOWS.items():
+        alt = pd.concat([window_count(w, c, win[c]) for c in win]).rename(columns={"v": f"ph_any_win_{nm}"})
+        e = e.merge(alt, on=["gadm_name_2", "season", "crop"], how="left")
     # lead (season y+1) of the headline and type-specific exposures; lag (season y-1) of the headline exposure
     k = ["gadm_name_2", "crop", "season"]
     types = ["ph_any", "ph_excess_rain", "ph_drought", "ph_heatwave", "ph_cold"]

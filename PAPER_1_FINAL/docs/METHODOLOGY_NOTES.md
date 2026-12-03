@@ -5,12 +5,12 @@ ln P(m,c,t) = beta * W(d,c,s(t)) + alpha(m,c) + gamma(c,t) + e(m,c,t)
 
 * P: wholesale price, midpoint of the low and high quotes, BDT/kg. m market, c commodity variety, t year-month, d district of m.
 * W: number of shocked months in the pre-harvest window of the season s(t) whose harvest opens the marketing year containing t.
-* alpha: market x commodity fixed effects (1,000 groups in the estimation sample); gamma: commodity x year-month fixed effects (1,759 groups).
+* alpha: market x commodity fixed effects (995 groups in the estimation sample); gamma: commodity x year-month fixed effects (1,759 groups).
 * Standard errors clustered by district (64 clusters); HC1 and two-way (district, year-month) reported alongside.
 * Market-specific linear trends (delta_m * t in the brief) are added in column 5 of Table 2.
 * X(m,t): the controls listed in the brief are either national (collinear with gamma) or unavailable at district level - see Limitations.
 * Estimation: `pyfixest.feols`, fixed effects absorbed by alternating projections; singleton groups removed iteratively, so N refers to the
-  effective sample (34,341 of 34,586 baseline observations).
+  effective sample (34,286 of 34,535 baseline observations).
 
 ## 2. Crop calendar and timing (the identification-critical choice)
 | | Onion | Potato |
@@ -78,7 +78,7 @@ Drought shocks cannot occur from November to March: dry-season rainfall is near 
 | Defect | Status |
 |---|---|
 | Static annual binary shock | replaced by monthly indicators aggregated over the crop-specific window |
-| Placebo lead significant | season-level lead: p = 0.76; event-study leads fail under the brief's FE (p = 0.010) and pass once seasonality is absorbed (p = 0.738) - both reported |
+| Placebo lead significant | season-level lead: p = 0.75; event-study leads fail under the brief's FE (p = 0.007) and pass once seasonality is absorbed (p = 0.743) - both reported |
 | w_avgPrice as primary price | not used; robustness only |
 | Imported varieties pooled with domestic | excluded from baseline; placebo |
 | Interpolation across the gap | none |

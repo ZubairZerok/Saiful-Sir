@@ -43,7 +43,7 @@ def main():
     span = f"{base.ym.min()} to {base.ym.max()}"
     wfreq = pd.read_csv(INTER / "weather_shock_frequency_by_calendar_month.csv", index_col=0)
     acct = pd.read_csv(INTER / "price_panel_tier_accounting.csv", index_col=0)
-    flags = pd.read_csv(INTER / "cleaning_flag_counts_historical.csv", index_col=0)
+    flags = pd.read_csv(INTER / "cleaning_flag_counts.csv", index_col=0)
 
     ws = w.sort_values(["gadm_name_2", "ym"])
     ar1 = ws.any_shock_15.corr(ws.groupby("gadm_name_2").any_shock_15.shift(1))
@@ -258,7 +258,7 @@ insignificant (p = {t('M7_bins', 'bins').p:.3f}); the first-difference estimate;
     cl = f"""# Cleaning Log
 
 All steps are implemented in `src/s03_price_panel.py`; row-level flags are saved in
-`data/intermediate/price_rows_historical_flagged.csv`. No price is imputed, interpolated or edited.
+`data/intermediate/price_rows_flagged.csv`. No price is edited. Missing prices are left missing in the main analysis; a MICE analysis of short internal gaps is reported separately (`data/intermediate/mice/`).
 
 ## 1. Inputs
 * `DAM_EXPANDED_2026/master/DAM_ALL_COMMODITIES_EXPANDED_2000_2026.csv` - historical web-portal segment (2000-01 to 2023-07).
@@ -410,7 +410,7 @@ Drought shocks cannot occur from November to March: dry-season rainfall is near 
         "ph_any": ("Number of months in the pre-harvest window with any shock (|z_precip| > 1.5 or |z_temp| > 1.5)", "ERA5 / ERA5-Land", "months", "count", "HEADLINE exposure; 0-6 onion, 0-5 potato"),
         "ph_excess_rain": ("Window months with z_precip > 1.5", "ERA5", "months", "count", ""),
         "ph_drought": ("Window months with z_precip < -1.5", "ERA5", "months", "count", "can only be non-zero through October"),
-        "ph_heatwave": ("Window months with z_temp > 1.5", "ERA5-Land", "months", "count", ""),
+        "ph_heatwave": ("Window months with z_temp > 1.5 (monthly MEAN temperature anomaly; not a meteorological heatwave of consecutive hot days)", "ERA5-Land", "months", "count", "named heatwave for continuity with the brief"),
         "ph_cold": ("Window months with z_temp < -1.5", "ERA5-Land", "months", "count", ""),
         "ph_any_10": ("As ph_any with a 1.0 SD threshold", "ERA5 / ERA5-Land", "months", "count", ""),
         "ph_any_20": ("As ph_any with a 2.0 SD threshold", "ERA5 / ERA5-Land", "months", "count", ""),
@@ -456,6 +456,8 @@ Drought shocks cannot occur from November to March: dry-season rainfall is near 
     for th in ("10", "20"):
         for k, lab in (("excess_rain", "z_precip >"), ("drought", "z_precip < -"), ("heatwave", "z_temp >"), ("cold", "z_temp < -")):
             D[f"ph_{k}_{th}"] = (f"Window months with {lab} {int(th) / 10:.1f}", "ERA5 / ERA5-Land", "months", "count", "threshold robustness")
+    for nm, txt in (("early", "Sep-Feb onion / Sep-Jan potato"), ("late", "Nov-Apr onion / Nov-Mar potato"), ("core", "Dec-Feb, both crops")):
+        D[f"ph_any_win_{nm}"] = (f"As ph_any, alternative window {txt}", "ERA5 / ERA5-Land", "months", "count", "crop-calendar sensitivity")
     for k in ("excess_rain", "drought", "heatwave", "cold"):
         D[f"ph_{k}_lead"] = (f"ph_{k} of the next season (placebo)", "derived", "months", "count", "")
     missing = [x for x in p.columns if x not in D]

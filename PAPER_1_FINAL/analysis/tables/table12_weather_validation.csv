@@ -1,0 +1,4 @@
+variable,stations,station_months,median_corr_levels,median_corr_anomalies,median_bias,median_shock_agreement,median_kappa
+rainfall_CHIRPS,34,3387,0.917,0.756,-20.995,0.882,0.402
+rainfall_ERA5,34,3387,0.896,0.692,7.576,0.874,0.376
+temperature,35,4815,0.988,0.837,0.427,0.906,0.543

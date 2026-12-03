@@ -9,9 +9,11 @@ Steps
   1  s01_weather_download   gridded ERA5-Land / ERA5 / CHIRPS -> data/raw/weather/*.npz   (only with --download-weather)
   2  s02_weather_district   district x month weather, normals, z-scores, shocks, SPEI
   3  s03_price_panel        cleaning, flags, tiers -> market x commodity x month price panel
+  25 s08_weather_validation gridded weather vs 35 BMD stations (NOAA GSOD)
   35 s035_controls          annual macro controls from the downloaded World Bank / Comtrade files
   4  s04_build_panel        crop-calendar exposure + merge -> data/final/paper_1_panel.csv
-  5  s05_models             model hierarchy, placebo tests, robustness -> analysis/models/*.csv
+  5  s05_models             model hierarchy, placebo tests, robustness, stress tests -> analysis/models/*.csv
+  55 s055_mice              multiple imputation (MICE, M=20) of short internal gaps, Rubin-pooled estimates
   6  s06_tables_figures     tables (CSV + LaTeX) and figures (PDF + PNG)
   7  s07_documents          abstract, findings, codebook, cleaning log, methodology notes
   8  SHA-256 manifest of every input and output file under PAPER_1_FINAL/
@@ -24,9 +26,10 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STEPS = [(1, "s01_weather_download"), (2, "s02_weather_district"), (3, "s03_price_panel"), (35, "s035_controls"),
-         (4, "s04_build_panel"), (5, "s05_models"), (6, "s06_tables_figures"), (7, "s07_documents")]
-ORDER = [1, 2, 3, 35, 4, 5, 6, 7, 8]
+STEPS = [(1, "s01_weather_download"), (2, "s02_weather_district"), (25, "s08_weather_validation"), (3, "s03_price_panel"),
+         (35, "s035_controls"), (4, "s04_build_panel"), (5, "s05_models"), (55, "s055_mice"), (6, "s06_tables_figures"),
+         (7, "s07_documents")]
+ORDER = [1, 2, 25, 3, 35, 4, 5, 55, 6, 7, 8]
 
 
 def manifest():

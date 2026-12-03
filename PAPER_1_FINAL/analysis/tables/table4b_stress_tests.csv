@@ -1,0 +1,12 @@
+Specification,Term,Coef.,SE (district),p,p (two-way),N,Share non-zero,Notes
+S01_window_early,ph_any_win_early,-0.0009,0.0019,0.659,0.718,"34,286",0.716,"window shifted one month earlier (Sep-Feb onion, Sep-Jan potato)"
+S01_window_late,ph_any_win_late,-0.0034*,0.0018,0.068,0.178,"34,286",0.606,"window shifted one month later (Nov-Apr onion, Nov-Mar potato)"
+S01_window_core,ph_any_win_core,-0.0007,0.0022,0.758,0.832,"34,286",0.444,core growth months only (Dec-Feb)
+S02_long_series_markets,ph_any,-0.0012,0.0018,0.509,0.611,"32,834",0.686,historical district-sadar series (2000-2023) plus API markets
+S03_crop_level_aggregation,ph_any,-0.0012,0.0021,0.570,0.650,"23,668",0.693,one observation per market x crop x month (mean over varieties): removes extra weight of multi-variety markets
+S04_api_month_shifted,ph_any,-0.0004,0.0017,0.810,0.862,"34,286",0.679,API observations assigned to the previous month
+S05_reporting_on_exposure,ph_any,-0.0007,0.0077,0.925,0.925,"80,074",0.716,linear probability that a price is reported in a month of the series' active span
+S06_M2_seasonal_strict,ph_excess_rain,-0.0007,0.0029,0.811,0.816,"23,796",0.409,"decomposed model, seasonal FE, STRICT tier"
+S06_M2_seasonal_strict,ph_drought,-0.0062,0.0118,0.603,0.613,"23,796",0.006,"decomposed model, seasonal FE, STRICT tier"
+S06_M2_seasonal_strict,ph_heatwave,0.0044,0.0041,0.288,0.332,"23,796",0.306,"decomposed model, seasonal FE, STRICT tier"
+S06_M2_seasonal_strict,ph_cold,-0.0047,0.0056,0.401,0.416,"23,796",0.276,"decomposed model, seasonal FE, STRICT tier"

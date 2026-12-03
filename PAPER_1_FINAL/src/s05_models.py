@@ -87,6 +87,32 @@ def lincom(fit, weights, label, model):
     return b, se, pval
 
 
+def spatial_se(d, y, x, fes, geo, bandwidths=(0, 50, 100, 200, 300)):
+    """Spatial-kernel standard error for a one-regressor FE model (Conley-type). Scores are summed by district
+    (arbitrary correlation over time within a district, as in clustering) and districts whose centroids are
+    closer than the bandwidth are allowed to be correlated, with Bartlett weights 1 - distance/bandwidth.
+    Bandwidth 0 reproduces district clustering."""
+    from pyfixest.estimation import demean
+    d = drop_singletons(d.dropna(subset=[y, x]), fes)
+    codes = np.column_stack([pd.factorize(d[f])[0] for f in fes]).astype(np.uint64)
+    m, ok = demean(d[[y, x]].to_numpy(float), codes, np.ones(len(d)))
+    yt, xt = m[:, 0], m[:, 1]
+    b = (xt @ yt) / (xt @ xt)
+    sc = pd.Series(xt * (yt - b * xt)).groupby(d[CL].to_numpy()).sum()
+    g = geo.set_index("gadm_name_2").loc[sc.index]
+    lat, lon = np.radians(g.centroid_lat.to_numpy()), np.radians(g.centroid_lon.to_numpy())
+    dl = lat[:, None] - lat[None, :]
+    dn = lon[:, None] - lon[None, :]
+    D = 6371 * 2 * np.arcsin(np.sqrt(np.sin(dl / 2) ** 2 + np.cos(lat[:, None]) * np.cos(lat[None, :]) * np.sin(dn / 2) ** 2))
+    G = len(sc)
+    out = []
+    for h in bandwidths:
+        K = np.eye(G) if h == 0 else np.clip(1 - D / h, 0, None)
+        v = (sc.to_numpy() @ K @ sc.to_numpy()) / (xt @ xt) ** 2 * G / (G - 1)
+        out.append(dict(bandwidth_km=h, coef=b, se=float(np.sqrt(v)), p=float(2 * stats.t.sf(abs(b) / np.sqrt(v), G - 1)), n_obs=len(d)))
+    return pd.DataFrame(out)
+
+
 def event_study_frame(w):
     """District x crop x month table of in-window shock indicators and their leads/lags."""
     out = []
@@ -292,6 +318,52 @@ def main():
     est("R18_macro_controls", mc, "ln_price", ["ph_any", "ln_exchange_rate", "ln_cpi"], fes=("mc_id", "cmonth_id"), extra=tr, group=R,
         note="commodity x calendar-month FE + commodity trends + annual macro controls; uses national time-series variation")
 
+    # ---- added after the supervisor stress test ---------------------------------------------------------
+    S = "stress_test"
+    for nm in ("early", "late", "core"):
+        est(f"S01_window_{nm}", base, "ln_price", [f"ph_any_win_{nm}"], group=S,
+            note={"early": "window shifted one month earlier (Sep-Feb onion, Sep-Jan potato)",
+                  "late": "window shifted one month later (Nov-Apr onion, Nov-Mar potato)",
+                  "core": "core growth months only (Dec-Feb)"}[nm])
+    sad = base[base.market_name.astype(str).str.contains("সদর") | (base.source == "moa_api")]
+    est("S02_long_series_markets", sad, "ln_price", ["ph_any"], group=S, note="historical district-sadar series (2000-2023) plus API markets")
+    agg = (base.groupby(["market_key", "gadm_name_2", "crop", "ym", "month", "source"], as_index=False)
+           .agg(ln_price=("ln_price", "mean"), ph_any=("ph_any", "first"), market_name=("market_name", "first")))
+    agg["mc_id"] = agg.market_key + "|" + agg.crop
+    agg["cym_id"] = agg.crop + "|" + agg.ym
+    est("S03_crop_level_aggregation", agg, "ln_price", ["ph_any"], group=S,
+        note="one observation per market x crop x month (mean over varieties): removes extra weight of multi-variety markets")
+    # API reference month: the API dates its monthly report on day 1-3; test the reading 'previous month'
+    sh = base.copy()
+    api_rows = sh.source == "moa_api"
+    per = pd.PeriodIndex(sh.loc[api_rows, "ym"], freq="M") - 1
+    sh.loc[api_rows, "ym"] = per.astype(str)
+    sh.loc[api_rows, "month"] = per.month
+    sh.loc[api_rows, "year"] = per.year
+    sh["season"] = np.where(sh.month >= sh.crop.map(MKT_YEAR_START), sh.year, sh.year - 1)
+    expo2 = pd.read_csv(INTER / "preharvest_exposure_district_crop_season.csv")[["gadm_name_2", "crop", "season", "ph_any"]]
+    sh = sh.drop(columns="ph_any").merge(expo2, on=["gadm_name_2", "crop", "season"], how="left")
+    sh["cym_id"] = sh.commodity_id.astype(str) + "|" + sh.ym
+    est("S04_api_month_shifted", sh, "ln_price", ["ph_any"], group=S, note="API observations assigned to the previous month")
+    # selection into reporting: is a price less likely to be reported after shocks? (MAR check for MICE)
+    from s055_mice import build_grid
+    gr = build_grid(p, w)
+    gr = gr[gr.n_mk >= 1].copy()
+    gr["reported"] = gr.y_obs.notna().astype(float)
+    gr["cym_id"] = gr.commodity_id.astype(str) + "|" + gr.ym
+    gr["market_name"] = ""
+    est("S05_reporting_on_exposure", gr, "reported", ["ph_any"], group=S,
+        note="linear probability that a price is reported in a month of the series' active span")
+    # spatial correlation between neighbouring districts
+    geo = pd.read_csv(INTER / "district_geography.csv")
+    sp = spatial_se(base, "ln_price", "ph_any", FE, geo)
+    sp.to_csv(MODELS / "spatial_se_M1.csv", index=False)
+    for _, r_ in sp.iterrows():
+        TESTS.append(dict(model="M1_baseline", test=f"spatial-kernel SE, bandwidth {int(r_.bandwidth_km)} km", terms="ph_any",
+                          estimate=r_.coef, se=r_.se, p=r_.p, df1=1, df2=63))
+    est("S06_M2_seasonal_strict", base[base.tier_strict], "ln_price", TYPES, fes=SEAS, group=S,
+        note="decomposed model, seasonal FE, STRICT tier")
+
     est("R19_seasonal_fe", base, "ln_price", ["ph_any"], fes=SEAS, group=R, note="market x commodity x calendar-month FE")
 
     # ---- battery for the decomposed model (the heat result) ------------------------------------------
@@ -311,7 +383,7 @@ def main():
     reg = pd.DataFrame(REG)
     reg.to_csv(MODELS / "results_registry.csv", index=False)
     pd.DataFrame(TESTS).to_csv(MODELS / "tests_registry.csv", index=False)
-    reg[reg.group.isin(["robustness", "heat_battery"])].to_csv(ROB_ALT / "robustness_estimates.csv", index=False)
+    reg[reg.group.isin(["robustness", "heat_battery", "stress_test"])].to_csv(ROB_ALT / "robustness_estimates.csv", index=False)
     reg[reg.group == "placebo"].to_csv(ROB_PLA / "placebo_estimates.csv", index=False)
     (MODELS / "model_meta.json").write_text(json.dumps(meta, indent=2))
     pd.set_option("display.width", 220); pd.set_option("display.max_rows", 300)

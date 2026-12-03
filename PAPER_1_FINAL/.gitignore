@@ -1,2 +1,3 @@
 logs/
 __pycache__/
+data/raw/stations/gsod_cache/

@@ -1,12 +1,12 @@
 ,(1) ln retail,(2) ln retail,(3) ln wholesale,(4) ln retail - ln wholesale
-ln wholesale price,0.7041***,,,
-,(0.0132),,,
-Pre-harvest shocked months,0.0008,0.0021,0.0018,0.0003
-,(0.0012),(0.0019),(0.0020),(0.0014)
+ln wholesale price,0.7083***,,,
+,(0.0100),,,
+Pre-harvest shocked months,0.0005,0.0016,0.0016,-0.0000
+,(0.0013),(0.0020),(0.0021),(0.0014)
 --,,,,
-Observations,"23,948","23,948","23,948","23,948"
-R2 within,0.6997,0.0002,0.0001,0.0000
-R2 overall,0.9901,0.9671,0.9596,0.5347
-Market x commodity FE groups,832,832,832,832
-Commodity x year-month FE groups,"1,504","1,504","1,504","1,504"
+Observations,"23,884","23,884","23,884","23,884"
+R2 within,0.6991,0.0001,0.0001,0.0000
+R2 overall,0.9906,0.9687,0.9619,0.5487
+Market x commodity FE groups,826,826,826,826
+Commodity x year-month FE groups,"1,505","1,505","1,505","1,505"
 Clusters (districts),64,64,64,64

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>স্ট্রেস টেস্ট রিপোর্ট</title>
+<style>
+@font-face{font-family:"NSB";src:url("../fonts/nsb-bengali-400.woff2") format("woff2");font-weight:400;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;}
+@font-face{font-family:"NSB";src:url("../fonts/nsb-bengali-600.woff2") format("woff2");font-weight:600;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;}
+@font-face{font-family:"NSB";src:url("../fonts/nsb-bengali-700.woff2") format("woff2");font-weight:700;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;}
+@font-face{font-family:"NSB";src:url("../fonts/nsb-latin-400.woff2") format("woff2");font-weight:400;}
+@font-face{font-family:"NSB";src:url("../fonts/nsb-latin-600.woff2") format("woff2");font-weight:600;}
+@font-face{font-family:"NSB";src:url("../fonts/nsb-latin-700.woff2") format("woff2");font-weight:700;}
+
+:root{--ink:#1f2328;--muted:#5b6470;--green:#1e7a46;--greenbg:#eaf6ee;--blue:#1d5fa8;--bluebg:#eaf2fb;--red:#b3261e;--redbg:#fcecea;--amber:#8a5a00;--amberbg:#fff5df;--line:#d8dde3;}
+html{font-family:"NSB",sans-serif;color:var(--ink);font-size:10.6pt;line-height:1.72;background:#fff;}
+body{margin:0;}
+h1,h2,h3,h4{line-height:1.35;color:#12324f;}
+h1{font-size:21pt;margin:0 0 6pt;border-bottom:3px solid #12324f;padding-bottom:6pt;}
+h2{font-size:15pt;margin:18pt 0 6pt;border-left:5px solid var(--blue);padding-left:8pt;}
+h3{font-size:12.4pt;margin:13pt 0 4pt;color:#1d4e80;}
+h4{font-size:11pt;margin:10pt 0 3pt;}
+p{margin:4pt 0 7pt;text-align:justify;}
+ul,ol{margin:3pt 0 8pt;padding-left:18pt;}
+li{margin:2pt 0;}
+.part{break-before:page;}
+.part-title{background:#12324f;color:#fff;padding:22pt 18pt;border-radius:8pt;margin-bottom:12pt;}
+.part-title .n{font-size:11pt;opacity:.8;}
+.part-title .t{font-size:22pt;font-weight:700;}
+.part-title .s{font-size:11pt;opacity:.9;margin-top:4pt;}
+.box{border-radius:7pt;padding:8pt 11pt;margin:9pt 0;break-inside:avoid;border:1px solid;}
+.box .h{font-weight:700;margin-bottom:3pt;}
+.ex{background:var(--greenbg);border-color:#b9dfc7;} .ex .h{color:var(--green);}
+.tip{background:var(--bluebg);border-color:#bcd4ee;} .tip .h{color:var(--blue);}
+.err{background:var(--redbg);border-color:#f1c3be;} .err .h{color:var(--red);}
+.warn{background:var(--amberbg);border-color:#f0d9a6;} .warn .h{color:var(--amber);}
+table{border-collapse:collapse;width:100%;margin:7pt 0 10pt;font-size:9.6pt;break-inside:auto;}
+th,td{border:1px solid var(--line);padding:4pt 6pt;vertical-align:top;text-align:left;}
+th{background:#eef2f6;font-weight:700;}
+tr{break-inside:avoid;}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8.8pt;background:#f2f4f7;padding:0 3pt;border-radius:3pt;}
+.en{color:var(--muted);font-size:9.4pt;}
+.step{display:inline-block;background:var(--blue);color:#fff;border-radius:4pt;padding:0 7pt;font-size:10pt;margin-right:6pt;}
+.cover{height:245mm;display:flex;flex-direction:column;justify-content:center;text-align:center;}
+.cover .t1{font-size:30pt;font-weight:700;color:#12324f;line-height:1.3;}
+.cover .t2{font-size:14pt;color:var(--muted);margin-top:10pt;}
+.cover .t3{font-size:11pt;margin-top:34pt;color:var(--ink);}
+.toc{columns:2;column-gap:18pt;font-size:10pt;}
+.toc div{break-inside:avoid;margin:1pt 0;}
+.flow{display:flex;flex-wrap:wrap;gap:4pt;margin:8pt 0;}
+.flow span{background:var(--bluebg);border:1px solid #bcd4ee;border-radius:5pt;padding:2pt 6pt;font-size:9.4pt;}
+.flow b{color:var(--blue);}
+.small{font-size:9.2pt;color:var(--muted);}
+.formula{background:#f7f8fa;border:1px dashed #c5ccd5;padding:6pt 10pt;margin:7pt 0;font-family:"NSB",sans-serif;text-align:center;}
+</style>
+</head>
+<body>
+

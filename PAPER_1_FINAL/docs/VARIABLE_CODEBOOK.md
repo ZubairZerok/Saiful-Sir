@@ -1,6 +1,6 @@
 # Variable Codebook - `data/final/paper_1_panel.csv`
 
-42,748 rows (all tiers), 88 columns. One row per market x commodity x month. Ranges are computed from the file.
+42,748 rows (all tiers), 91 columns. One row per market x commodity x month. Ranges are computed from the file.
 
 | Variable | Definition | Source | Unit | Type | Observed range | Non-missing | Notes |
 |---|---|---|---|---|---|---|---|
@@ -20,24 +20,24 @@
 | `season` | Harvest year y of the marketing year containing ym (onion: Apr y-Mar y+1; potato: Mar y-Feb y+1) | derived | year | integer | 1999 to 2026 | 42,748 | links prices to the window ending in y |
 | `wholesale_low` | Lowest wholesale quote | DAM | BDT/quintal | continuous | 0 to 1.9e+07 | 42,748 |  |
 | `wholesale_high` | Highest wholesale quote | DAM | BDT/quintal | continuous | 0 to 7.298e+05 | 42,748 |  |
-| `price_wholesale_raw_mid_kg` | (wholesale_low + wholesale_high) / 2 / 100 | derived | BDT/kg | continuous | 0 to 9.502e+04 | 42,604 | PRIMARY price variable |
-| `price_wholesale_dam_avg_kg` | DAM reported wholesale average / 100 | DAM | BDT/kg | continuous | 0 to 1.585e+04 | 42,707 | equals the midpoint before 2025; robustness only |
-| `wholesale_primary` | Wholesale quote passes all PRIMARY cleaning rules | derived | - | binary | share true 0.978 | 42,748 |  |
+| `price_wholesale_raw_mid_kg` | (wholesale_low + wholesale_high) / 2 / 100 | derived | BDT/kg | continuous | 0 to 9.502e+04 | 42,748 | PRIMARY price variable |
+| `price_wholesale_dam_avg_kg` | DAM reported wholesale average / 100 | DAM | BDT/kg | continuous | 0 to 1.585e+04 | 42,748 | equals the midpoint before 2025; robustness only |
+| `wholesale_primary` | Wholesale quote passes all PRIMARY cleaning rules | derived | - | binary | share true 0.976 | 42,748 |  |
 | `wholesale_basic_ok` | Positive, non-inverted, plausible quote before the cross-sectional outlier rule | derived | - | binary | share true 0.993 | 42,748 | used for winsorising check R11 |
-| `wholesale_flag_level_iqr` | Outside pooled 3xIQR bounds of the commodity | derived | - | binary | share true 0.009 | 42,748 | diagnostic; R12 |
+| `wholesale_flag_level_iqr` | Outside pooled 3xIQR bounds of the commodity | derived | - | binary | share true 0.008 | 42,748 | diagnostic; R12 |
 | `retail_low` | Lowest retail quote | DAM | BDT/kg | continuous | 0 to 1e+04 | 30,647 |  |
 | `retail_high` | Highest retail quote | DAM | BDT/kg | continuous | 0 to 4614 | 30,647 |  |
-| `price_retail_raw_mid_kg` | (retail_low + retail_high) / 2 | derived | BDT/kg | continuous | 3.365 to 5052 | 30,497 |  |
-| `price_retail_dam_avg_kg` | DAM reported retail average | DAM | BDT/kg | continuous | 3.36 to 2332 | 30,603 |  |
-| `retail_primary` | Retail quote passes the cleaning rules | derived | - | binary | share true 0.700 | 42,748 |  |
+| `price_retail_raw_mid_kg` | (retail_low + retail_high) / 2 | derived | BDT/kg | continuous | 0 to 5052 | 30,647 |  |
+| `price_retail_dam_avg_kg` | DAM reported retail average | DAM | BDT/kg | continuous | 0 to 2332 | 30,647 |  |
+| `retail_primary` | Retail quote passes the cleaning rules | derived | - | binary | share true 0.699 | 42,748 |  |
 | `retail_basic_ok` | Retail analogue of wholesale_basic_ok | derived | - | binary | share true 0.712 | 42,748 |  |
-| `retail_flag_level_iqr` | Retail analogue of wholesale_flag_level_iqr | derived | - | binary | share true 0.015 | 30,647 |  |
-| `tier_primary` | PRIMARY_ANALYSIS tier membership | derived | - | binary | share true 0.978 | 42,748 | default sample |
-| `tier_strict` | STRICT_SENSITIVITY tier: PRIMARY and in a run of >= 6 consecutive months | derived | - | binary | share true 0.766 | 42,748 | robustness |
+| `retail_flag_level_iqr` | Retail analogue of wholesale_flag_level_iqr | derived | - | binary | share true 0.010 | 42,748 |  |
+| `tier_primary` | PRIMARY_ANALYSIS tier membership | derived | - | binary | share true 0.976 | 42,748 | default sample |
+| `tier_strict` | STRICT_SENSITIVITY tier: PRIMARY and in a run of >= 6 consecutive months | derived | - | binary | share true 0.762 | 42,748 | robustness |
 | `ph_any` | Number of months in the pre-harvest window with any shock (|z_precip| > 1.5 or |z_temp| > 1.5) | ERA5 / ERA5-Land | months | count | 0 to 4 | 42,748 | HEADLINE exposure; 0-6 onion, 0-5 potato |
 | `ph_excess_rain` | Window months with z_precip > 1.5 | ERA5 | months | count | 0 to 3 | 42,748 |  |
 | `ph_drought` | Window months with z_precip < -1.5 | ERA5 | months | count | 0 to 1 | 42,748 | can only be non-zero through October |
-| `ph_heatwave` | Window months with z_temp > 1.5 | ERA5-Land | months | count | 0 to 4 | 42,748 |  |
+| `ph_heatwave` | Window months with z_temp > 1.5 (monthly MEAN temperature anomaly; not a meteorological heatwave of consecutive hot days) | ERA5-Land | months | count | 0 to 4 | 42,748 | named heatwave for continuity with the brief |
 | `ph_cold` | Window months with z_temp < -1.5 | ERA5-Land | months | count | 0 to 3 | 42,748 |  |
 | `ph_any_10` | As ph_any with a 1.0 SD threshold | ERA5 / ERA5-Land | months | count | 0 to 6 | 42,748 |  |
 | `ph_any_20` | As ph_any with a 2.0 SD threshold | ERA5 / ERA5-Land | months | count | 0 to 3 | 42,748 |  |
@@ -64,6 +64,9 @@
 | `ph_tmean_c` | Mean temperature over the window | ERA5-Land | deg C | continuous | 19.57 to 24.45 | 42,748 |  |
 | `ph_min_spei3` | Minimum SPEI-3 over the window | derived | SD | continuous | -2.91 to 1.343 | 42,748 |  |
 | `ph_any_off` | Shocked months in Apr-Sep before planting (off-season placebo) | derived | months | count | 0 to 6 | 42,748 |  |
+| `ph_any_win_early` | As ph_any, alternative window Sep-Feb onion / Sep-Jan potato | ERA5 / ERA5-Land | months | count | 0 to 5 | 42,748 | crop-calendar sensitivity |
+| `ph_any_win_late` | As ph_any, alternative window Nov-Apr onion / Nov-Mar potato | ERA5 / ERA5-Land | months | count | 0 to 4 | 42,748 | crop-calendar sensitivity |
+| `ph_any_win_core` | As ph_any, alternative window Dec-Feb, both crops | ERA5 / ERA5-Land | months | count | 0 to 3 | 42,748 | crop-calendar sensitivity |
 | `ph_any_lead` | ph_any of the NEXT season (placebo) | derived | months | count | 0 to 4 | 41,311 | likewise ph_*_lead for each type |
 | `ph_excess_rain_lead` | ph_excess_rain of the next season (placebo) | derived | months | count | 0 to 3 | 41,311 |  |
 | `ph_drought_lead` | ph_drought of the next season (placebo) | derived | months | count | 0 to 1 | 41,311 |  |
@@ -82,7 +85,7 @@
 | `spei3` | 3-month SPEI | derived | SD | continuous | -3.719 to 3.719 | 42,748 |  |
 | `ln_price` | ln(price_wholesale_raw_mid_kg) | derived | log BDT/kg | continuous | -2.207 to 11.46 | 42,539 | DEPENDENT VARIABLE |
 | `ln_price_dam_avg` | ln(price_wholesale_dam_avg_kg) | derived | log BDT/kg | continuous | -2.207 to 9.671 | 42,642 |  |
-| `ln_retail` | ln(price_retail_raw_mid_kg) where retail_primary | derived | log BDT/kg | continuous | 1.592 to 5.472 | 29,915 |  |
+| `ln_retail` | ln(price_retail_raw_mid_kg) where retail_primary | derived | log BDT/kg | continuous | 1.592 to 5.472 | 29,884 |  |
 | `ln_dist_dhaka` | ln(distance_to_dhaka_km) | derived | log km | continuous | 2.814 to 5.802 | 42,748 |  |
 | `t_index` | Months since 2000-01 | derived | months | integer | 0 to 319 | 42,748 | trend variable |
 | `in_ph_window` | Price month falls inside the crop's pre-harvest window | derived | - | binary | share true 0.437 | 42,748 |  |
@@ -90,7 +93,7 @@
 | `mc_id` | Market x commodity identifier (fixed effect) | derived | - | categorical | 1,289 distinct | 42,748 |  |
 | `mcm_id` | Market x commodity x calendar-month identifier (seasonal fixed effect) | derived | - | categorical | 9,977 distinct | 42,748 |  |
 | `cym_id` | Commodity x year-month identifier (fixed effect) | derived | - | categorical | 2,165 distinct | 42,748 |  |
-| `sample_baseline` | PRIMARY tier, domestic variety, exposure and price observed | derived | - | binary | share true 0.809 | 42,748 | baseline estimation sample |
+| `sample_baseline` | PRIMARY tier, domestic variety, exposure and price observed | derived | - | binary | share true 0.808 | 42,748 | baseline estimation sample |
 | `sample_placebo_imported` | PRIMARY tier, imported variety | derived | - | binary | share true 0.169 | 42,748 | placebo sample |
 
 ## Weather file `data/intermediate/weather_district_monthly.csv`

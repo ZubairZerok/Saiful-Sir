@@ -1,0 +1,4 @@
+method,RMSE_log_points,MAE_percent,n
+MICE (chained equations),0.08775006438281799,6.180824945407824,1550
+national median + series premium,0.11754562818177754,8.547054705147419,1541
+last observation carried forward,0.30069971742534735,22.558780272870823,1491

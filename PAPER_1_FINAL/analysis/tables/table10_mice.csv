@@ -1,0 +1,6 @@
+Model,Term,MICE coef.,MICE SE,MICE p,Frac. missing info,N (MICE),Complete-case coef.,CC SE,N (CC)
+M1_baseline,ph_any,-0.0015,0.0017,0.388,0.016,"35,618",-0.0012,0.0017,"34,286"
+M2_decomposed,ph_excess_rain,-0.0020,0.0025,0.427,0.006,"35,618",-0.0019,0.0026,"34,286"
+M2_decomposed,ph_drought,0.0118,0.0097,0.228,0.027,"35,618",0.0127,0.0102,"34,286"
+M2_decomposed,ph_heatwave,0.0079**,0.0031,0.013,0.012,"35,618",0.0084***,0.0031,"34,286"
+M2_decomposed,ph_cold,-0.0033,0.0055,0.546,0.004,"35,618",-0.0033,0.0056,"34,286"

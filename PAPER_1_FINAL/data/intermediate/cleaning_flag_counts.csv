@@ -1,0 +1,12 @@
+source,dam_web_historical,dam_web_historical,moa_api,moa_api
+price_type,retail,wholesale,retail,wholesale
+flag_unidentified_market,34,33,0,0
+flag_duplicate_conflict,0,0,0,0
+flag_zero,0,65,150,144
+flag_inverted,5,11,3,13
+flag_range_ratio,30,33,0,2
+flag_abs_bounds,27,92,151,150
+flag_outlier_xs,738,632,79,77
+flag_outlier_level_iqr,395,312,41,34
+primary,35302,38634,3117,3108
+rows,36128,39433,3348,3348

@@ -5,48 +5,48 @@ as per cent changes in the wholesale price (100 x coefficient on ln price); stan
 
 ## Headline
 
-In a panel of 34,341 market x commodity x month observations (2000-01 to 2026-08), **local pre-harvest weather shocks have no detectable
+In a panel of 34,286 market x commodity x month observations (2000-01 to 2026-08), **local pre-harvest weather shocks have no detectable
 effect on local wholesale onion and potato prices.** The estimate is small and tightly bounded, the old placebo failure is resolved,
 and the one shock type with a significant coefficient (heat) does not survive its own placebo test. H1-H4 are not supported.
 
 | Hypothesis | Verdict | Key evidence |
 |---|---|---|
-| H1: adverse pre-harvest shocks raise prices | **Not supported** | -0.14% (SE 0.17, p = 0.423) per shocked month |
-| H2: response within 1-3 months, gone by 4-6 | **Not supported** | no lag individually robust; all lags jointly p = 0.107 (corrected event study) |
-| H3: onion more sensitive than potato | **Not supported** | onion - potato difference +0.17% (SE 0.36, p = 0.638) |
-| H4: larger response farther from Dhaka | **Not supported** | interaction with ln distance +0.21% (SE 0.21, p = 0.308) |
+| H1: adverse pre-harvest shocks raise prices | **Not supported** | -0.12% (SE 0.17, p = 0.475) per shocked month |
+| H2: response within 1-3 months, gone by 4-6 | **Not supported** | no lag individually robust; all lags jointly p = 0.104 (corrected event study) |
+| H3: onion more sensitive than potato | **Not supported** | onion - potato difference +0.19% (SE 0.37, p = 0.606) |
+| H4: larger response farther from Dhaka | **Not supported** | interaction with ln distance +0.25% (SE 0.21, p = 0.240) |
 
 ## Key Result 1 - Overall effect of pre-harvest shocks
 
 * Model 1 (market x commodity FE, commodity x year-month FE): one more shocked month in the pre-harvest window changes the wholesale
-  price over the following marketing year by **-0.14% (SE 0.17, p = 0.423)**; 95% CI [-0.47%, +0.20%].
-* Alternative inference: HC1 SE 0.11; two-way (district, year-month) SE 0.22 (p = 0.547).
-* Within R2 = 0.0001 (overall R2 0.965 is almost entirely fixed effects).
-* With market-specific linear trends: -0.12% (SE 0.18, p = 0.493).
+  price over the following marketing year by **-0.12% (SE 0.17, p = 0.475)**; 95% CI [-0.46%, +0.22%].
+* Alternative inference: HC1 SE 0.11; two-way (district, year-month) SE 0.23 (p = 0.595).
+* Within R2 = 0.0000 (overall R2 0.966 is almost entirely fixed effects).
+* With market-specific linear trends: -0.10% (SE 0.18, p = 0.586).
 * Power: with this standard error the design detects effects of about 0.47% per shocked month (80% power, 5% level). The mean
   exposure is 1.07 shocked months (SD 0.96), so a one-SD change in exposure moves prices by at most
-  about 0.45% in absolute value at the edge of the confidence interval. This is an informative null,
+  about 0.44% in absolute value at the edge of the confidence interval. This is an informative null,
   not an underpowered one.
 
 ## Key Result 2 - Shock types
 
 | Shock type (months in window) | Effect per month | Share of obs. with any |
 |---|---|---|
-| Excess rain (z > 1.5) | -0.22% (SE 0.25, p = 0.377) | 0.382 |
-| Drought (z < -1.5) | +1.31% (SE 1.03, p = 0.207) | 0.007 |
-| Heat (z > 1.5) | +0.85% (SE 0.32, p = 0.011) | 0.333 |
-| Cold (z < -1.5) | -0.31% (SE 0.57, p = 0.585) | 0.239 |
+| Excess rain (z > 1.5) | -0.19% (SE 0.26, p = 0.468) | 0.382 |
+| Drought (z < -1.5) | +1.27% (SE 1.02, p = 0.216) | 0.007 |
+| Heat (z > 1.5) | +0.84% (SE 0.31, p = 0.009) | 0.333 |
+| Cold (z < -1.5) | -0.33% (SE 0.56, p = 0.564) | 0.239 |
 
-Joint test that all four are zero: F = 3.25, p = 0.017.
+Joint test that all four are zero: F = 3.19, p = 0.019.
 
 **Heat is the only type with a significant coefficient, and it should not be read as causal:**
 
 * Imported onion - which is not grown locally - shows a *larger* heat coefficient in the same districts: +1.77% (SE 0.66, p = 0.010).
-* It is not monotone in the threshold: -0.13% (SE 0.23, p = 0.586) at 1.0 SD, +1.07% (SE 0.60, p = 0.078) at 2.0 SD.
+* It is not monotone in the threshold: +0.02% (SE 0.22, p = 0.946) at 1.0 SD, +1.47% (SE 0.54, p = 0.008) at 2.0 SD.
 * Next season's heat months carry a coefficient of the same size as the realised one in the clean-month sample
-  (+0.64% (SE 0.46, p = 0.166) versus +0.60% (SE 0.40, p = 0.140)).
-* It weakens with market-specific seasonality absorbed (+0.63% (SE 0.34, p = 0.069)) and in the STRICT tier (+0.72% (SE 0.38, p = 0.064)).
-* Four shock types are tested; the Bonferroni-adjusted p-value of the baseline heat coefficient is 0.043.
+  (+0.66% (SE 0.45, p = 0.146) versus +0.62% (SE 0.40, p = 0.126)).
+* It weakens with market-specific seasonality absorbed (+0.65% (SE 0.34, p = 0.061)) and in the STRICT tier (+0.66% (SE 0.38, p = 0.088)).
+* Four shock types are tested; the Bonferroni-adjusted p-value of the baseline heat coefficient is 0.037.
 
 **Drought is essentially untestable in this setting.** November-March rainfall normals are close to zero, so a -1.5 SD rainfall
 anomaly is arithmetically impossible in those months; drought shocks can only occur in October, and only
@@ -55,14 +55,14 @@ anomaly is arithmetically impossible in those months; drought shocks can only oc
 
 ## Key Result 3 - Onion versus potato
 
-* Onion: -0.04% (SE 0.22, p = 0.864) (N = 11,977). Potato: -0.21% (SE 0.26, p = 0.423) (N = 22,364).
-* Pooled interaction (onion minus potato): +0.17% (SE 0.36, p = 0.638). No evidence that the less storable crop is more sensitive.
+* Onion: -0.01% (SE 0.23, p = 0.961) (N = 11,974). Potato: -0.20% (SE 0.27, p = 0.448) (N = 22,312).
+* Pooled interaction (onion minus potato): +0.19% (SE 0.37, p = 0.606). No evidence that the less storable crop is more sensitive.
 
 ## Key Result 4 - Spatial friction
 
-* Shocked months x ln(distance to Dhaka, centred): +0.21% (SE 0.21, p = 0.308). Doubling distance changes the effect by
-  +0.15 percentage points - economically negligible.
-* Distance quartiles (Figure 5): -0.29% (SE 0.31, p = 0.353), -0.18% (SE 0.28, p = 0.528), -0.53% (SE 0.34, p = 0.128), +0.40% (SE 0.32, p = 0.211). No monotone gradient.
+* Shocked months x ln(distance to Dhaka, centred): +0.25% (SE 0.21, p = 0.240). Doubling distance changes the effect by
+  +0.17 percentage points - economically negligible.
+* Distance quartiles (Figure 5): -0.28% (SE 0.31, p = 0.362), -0.17% (SE 0.28, p = 0.554), -0.60% (SE 0.33, p = 0.079), +0.50% (SE 0.32, p = 0.120). No monotone gradient.
 * Caveat: distance is measured from district centroids (market geocodes are not in the DAM data), and is geodesic rather than road distance.
 
 ## Key Result 5 - Event-study dynamics and the pre-trend test
@@ -72,113 +72,113 @@ or later (leads 1-3, which should be zero).
 
 | Specification | Joint test of leads (p) | All lags = 0 (p) | Cumulative effect, lags 0-6 |
 |---|---|---|---|
-| (a) FE exactly as in the brief | **0.010 - fails** | 0.001 | +0.38% (p = 0.780) |
-| (b) market x commodity x calendar-month FE | 0.738 - passes | 0.107 | -1.84% (p = 0.223) |
-| (c) brief FE + district x crop x calendar-month FE | 0.575 - passes | 0.220 | -1.54% (p = 0.292) |
+| (a) FE exactly as in the brief | **0.007 - fails** | 0.000 | +0.60% (p = 0.650) |
+| (b) market x commodity x calendar-month FE | 0.743 - passes | 0.104 | -1.91% (p = 0.201) |
+| (c) brief FE + district x crop x calendar-month FE | 0.678 - passes | 0.167 | -1.32% (p = 0.346) |
 
-* **The pre-trend test fails under the fixed effects specified in the brief** (lead 1: -1.31% (SE 0.38, p = 0.001)). This is reported, not hidden.
-* **Diagnosis.** The failure is not removed by market-specific trends (lead 1: -1.07% (SE 0.39, p = 0.008)), by district x crop x
-  season FE (-1.21% (SE 0.49, p = 0.017)) or by controlling for continuous contemporaneous anomalies
-  (-1.29% (SE 0.38, p = 0.001)), and the shock indicator is barely persistent (first-order autocorrelation 0.08).
+* **The pre-trend test fails under the fixed effects specified in the brief** (lead 1: -1.35% (SE 0.37, p = 0.001)). This is reported, not hidden.
+* **Diagnosis.** The failure is not removed by market-specific trends (lead 1: -1.12% (SE 0.38, p = 0.005)), by district x crop x
+  season FE (-1.26% (SE 0.48, p = 0.011)) or by controlling for continuous contemporaneous anomalies
+  (-1.33% (SE 0.37, p = 0.001)), and the shock indicator is barely persistent (first-order autocorrelation 0.08).
   It is market-specific seasonality:
   market x commodity FE do not absorb the fact that harvest-season price troughs differ across markets, and in-window shocks by
-  construction fall only in October-March. Once market x calendar-month effects are absorbed the leads are flat (p = 0.738).
-* **Corrected estimates.** The only individually significant coefficient is one month after the shock (-1.17% (SE 0.53, p = 0.032)), a
-  *fall*, driven by potato (-1.89% (SE 0.66, p = 0.006); onion -0.12% (SE 0.68, p = 0.861)). With ten coefficients
+  construction fall only in October-March. Once market x calendar-month effects are absorbed the leads are flat (p = 0.743).
+* **Corrected estimates.** The only individually significant coefficient is one month after the shock (-1.18% (SE 0.53, p = 0.029)), a
+  *fall*, driven by potato (-1.91% (SE 0.66, p = 0.005); onion -0.12% (SE 0.68, p = 0.862)). With ten coefficients
   estimated it would not survive a multiple-testing correction, and the lags are jointly insignificant in the pooled sample. A short-lived local
   dip is consistent with distress harvesting after rain or cold, but the evidence is suggestive at most.
 * The season-level exposure of Models 1-4 is constant within a marketing year and therefore orthogonal to seasonality by construction;
-  adding the seasonal FE to Model 1 gives -0.17% (SE 0.18, p = 0.362).
-* Marketing-year dynamics (effect by quarter since the start of the marketing year): +0.24% (SE 0.22, p = 0.276), -0.02% (SE 0.23, p = 0.922), -0.60% (SE 0.25, p = 0.021), -0.28% (SE 0.32, p = 0.398);
-  joint p = 0.075.
+  adding the seasonal FE to Model 1 gives -0.15% (SE 0.19, p = 0.410).
+* Marketing-year dynamics (effect by quarter since the start of the marketing year): +0.29% (SE 0.23, p = 0.214), -0.05% (SE 0.22, p = 0.802), -0.67% (SE 0.26, p = 0.011), -0.18% (SE 0.32, p = 0.580);
+  joint p = 0.038.
 
 ## Key Result 6 - Retail pass-through
 
-* Elasticity of retail to wholesale price within market and month: **0.704** (SE 0.013; N = 23,948; within R2 0.700).
+* Elasticity of retail to wholesale price within market and month: **0.708** (SE 0.010; N = 23,884; within R2 0.699).
   Pass-through is incomplete in proportional terms, as expected when retail margins contain fixed per-kg costs.
-* Conditional on the wholesale price, shocks do not move retail prices (+0.08% (SE 0.12, p = 0.520)); reduced form on retail
-  +0.21% (SE 0.19, p = 0.273); on the retail-wholesale log margin +0.03% (SE 0.14, p = 0.848).
+* Conditional on the wholesale price, shocks do not move retail prices (+0.05% (SE 0.13, p = 0.715)); reduced form on retail
+  +0.16% (SE 0.20, p = 0.411); on the retail-wholesale log margin -0.00% (SE 0.14, p = 0.996).
 
 ## Placebo tests (reported as they came out)
 
 | Test | Result | Reading |
 |---|---|---|
-| Lead: next season's exposure, months before the next window opens | +0.08% (SE 0.27, p = 0.758) | **Passes.** The failure documented for the earlier pipeline (+2.32%, p = 0.0018, as quoted in the project brief) does not recur. |
-| Lead: all marketing-year months | -0.28% (SE 0.20, p = 0.174) | Passes |
+| Lead: next season's exposure, months before the next window opens | +0.09% (SE 0.26, p = 0.746) | **Passes.** The failure documented for the earlier pipeline (+2.32%, p = 0.0018, as quoted in the project brief) does not recur. |
+| Lead: all marketing-year months | -0.27% (SE 0.20, p = 0.182) | Passes |
 | Imported onion (832) | +0.57% (SE 0.32, p = 0.078) | Not significant at 5%, but **marginal at 10% and positive** - larger than the domestic estimate. Not a clean pass. |
-| Imported minus local onion differential | +0.61% (SE 0.34, p = 0.081) | As above |
+| Imported minus local onion differential | +0.58% (SE 0.34, p = 0.096) | As above |
 | Imported potato (21014) | not estimable | Only 23 observations, all in 2025-26 |
-| Off-season window (Apr-Sep before planting) | -0.29% (SE 0.19, p = 0.147) | Passes |
-| Randomisation inference, seasons reshuffled (500 draws) | p = 0.703; placebo SD 0.32% | Baseline estimate is well inside the placebo distribution |
-| Randomisation inference, districts reshuffled (500 draws) | p = 0.517; placebo SD 0.20% | As above |
-| Event-study leads, FE as in brief | p = 0.010 | **Fails** - see Key Result 5 |
-| Event-study leads, seasonality absorbed | p = 0.738 | Passes |
+| Off-season window (Apr-Sep before planting) | -0.22% (SE 0.20, p = 0.269) | Passes |
+| Randomisation inference, seasons reshuffled (500 draws) | p = 0.735; placebo SD 0.32% | Baseline estimate is well inside the placebo distribution |
+| Randomisation inference, districts reshuffled (500 draws) | p = 0.547; placebo SD 0.20% | As above |
+| Event-study leads, FE as in brief | p = 0.007 | **Fails** - see Key Result 5 |
+| Event-study leads, seasonality absorbed | p = 0.743 | Passes |
 
 ## Robustness
 
 Of 17 alternative level specifications of the aggregate exposure, 0 are significant at the 5% level
-with district clustering; coefficients range from -0.30% to +0.85%. The first-difference
-specification gives -0.60% (SE 0.21, p = 0.005) with district clustering but p = 0.148
+with district clustering; coefficients range from -0.30% to +0.97%. The first-difference
+specification gives -0.42% (SE 0.23, p = 0.078) with district clustering but p = 0.265
 with two-way clustering; its identifying variation is confined to the first month of each marketing year.
 
 | Specification | Term | Effect | SE | p | N | Note |
 |---|---|---|---|---|---|---|
-| R01_alt_price_dam_avg | ph_any | -0.03% | 0.17 | 0.845 | 34,341 | DAM headline average (identical to midpoint before 2025) |
-| R02_strict_tier | ph_any | -0.16% | 0.17 | 0.346 | 26,711 | STRICT_SENSITIVITY: runs >= 6 consecutive months |
-| R03_threshold_1.0sd | ph_any_10 | -0.26% | 0.14 | 0.078 | 34,341 |  |
-| R04_threshold_2.0sd | ph_any_20 | -0.09% | 0.29 | 0.768 | 34,341 |  |
-| R05_chirps_rainfall | ph_any_chirps | +0.31% | 0.27 | 0.257 | 34,341 | CHIRPS rain shocks + ERA5-Land temperature shocks |
-| R05b_rain_only_era5 | ph_excess_rain | -0.35% | 0.22 | 0.126 | 34,341 |  |
-| R05b_rain_only_era5 | ph_drought | +1.37% | 0.98 | 0.169 | 34,341 |  |
-| R05c_rain_only_chirps | ph_excess_rain_chirps | +0.30% | 0.32 | 0.350 | 34,341 |  |
-| R05c_rain_only_chirps | ph_drought_chirps | +6.11% | 0.82 | 0.000 | 34,341 |  |
-| R06_incl_imported | ph_any | +0.02% | 0.16 | 0.919 | 41,519 |  |
-| R07_spei | ph_any_spei | -0.04% | 0.16 | 0.804 | 34,341 | SPEI-1 moisture shocks (|SPEI|>1.5) + temperature shocks |
-| R07b_spei_decomposed | ph_wet_spei | -0.09% | 0.24 | 0.725 | 34,341 |  |
-| R07b_spei_decomposed | ph_dry_spei | +0.52% | 0.52 | 0.323 | 34,341 |  |
-| R07b_spei_decomposed | ph_heatwave | +0.86% | 0.33 | 0.012 | 34,341 |  |
-| R07b_spei_decomposed | ph_cold | -0.35% | 0.55 | 0.527 | 34,341 |  |
-| R08_percentile_shocks | ph_any_pct | -0.02% | 0.15 | 0.878 | 34,341 | outside 10-90th percentile of 1991-2020 |
-| R09_max_abs_z | ph_max_abs_z_precip | +0.24% | 0.20 | 0.235 | 34,341 | Option B |
-| R09_max_abs_z | ph_max_abs_z_temp | -0.01% | 0.55 | 0.984 | 34,341 | Option B |
-| R10_mean_z | ph_mean_z_precip | +0.75% | 0.73 | 0.304 | 34,341 | continuous window-mean anomalies |
-| R10_mean_z | ph_mean_z_temp | +1.02% | 0.96 | 0.292 | 34,341 | continuous window-mean anomalies |
-| R11_winsorized | ph_any | -0.15% | 0.20 | 0.467 | 34,924 | no outlier trimming; prices winsorised at p1/p99 within commodity-year |
-| R12_level_iqr_trim | ph_any | -0.12% | 0.17 | 0.464 | 34,128 | literal pooled 3xIQR rule applied in addition |
-| R13_excl_near_gap | ph_any | -0.16% | 0.18 | 0.393 | 32,413 | drops 6 months on each side of the 2023-08..2025-05 gap |
-| R14_historical_only | ph_any | -0.20% | 0.19 | 0.289 | 31,390 | 2000-2023 web-portal segment |
-| R14b_api_only | ph_any | +0.85% | 0.60 | 0.164 | 2,951 | 2025-2026 API segment |
-| R15_excl_sweet_potato | ph_any | -0.14% | 0.17 | 0.415 | 33,667 |  |
-| R16_lagged_season | ph_any | -0.16% | 0.19 | 0.401 | 34,341 | adds previous season's exposure |
-| R16_lagged_season | ph_any_lag | -0.22% | 0.31 | 0.487 | 34,341 | adds previous season's exposure |
-| R17_first_difference | d_ph_any | -0.60% | 0.21 | 0.005 | 29,274 | month-to-month differences; FE: district + commodity x month |
-| R18_macro_controls | ph_any | -0.30% | 0.62 | 0.626 | 32,606 | commodity x calendar-month FE + commodity trends + annual macro controls; uses national time-series variation |
-| R18_macro_controls | ln_exchange_rate | +135.42% | 6.65 | 0.000 | 32,606 | commodity x calendar-month FE + commodity trends + annual macro controls; uses national time-series variation |
-| R18_macro_controls | ln_cpi | -33.37% | 18.74 | 0.080 | 32,606 | commodity x calendar-month FE + commodity trends + annual macro controls; uses national time-series variation |
-| R19_seasonal_fe | ph_any | -0.17% | 0.18 | 0.362 | 30,815 | market x commodity x calendar-month FE |
+| R01_alt_price_dam_avg | ph_any | -0.01% | 0.17 | 0.967 | 34,286 | DAM headline average (identical to midpoint before 2025) |
+| R02_strict_tier | ph_any | -0.17% | 0.17 | 0.325 | 26,568 | STRICT_SENSITIVITY: runs >= 6 consecutive months |
+| R03_threshold_1.0sd | ph_any_10 | -0.19% | 0.15 | 0.219 | 34,286 |  |
+| R04_threshold_2.0sd | ph_any_20 | +0.03% | 0.30 | 0.931 | 34,286 |  |
+| R05_chirps_rainfall | ph_any_chirps | +0.33% | 0.27 | 0.219 | 34,286 | CHIRPS rain shocks + ERA5-Land temperature shocks |
+| R05b_rain_only_era5 | ph_excess_rain | -0.31% | 0.23 | 0.179 | 34,286 |  |
+| R05b_rain_only_era5 | ph_drought | +1.33% | 0.97 | 0.176 | 34,286 |  |
+| R05c_rain_only_chirps | ph_excess_rain_chirps | +0.37% | 0.32 | 0.255 | 34,286 |  |
+| R05c_rain_only_chirps | ph_drought_chirps | +6.11% | 0.82 | 0.000 | 34,286 |  |
+| R06_incl_imported | ph_any | +0.03% | 0.16 | 0.862 | 41,459 |  |
+| R07_spei | ph_any_spei | -0.03% | 0.16 | 0.872 | 34,286 | SPEI-1 moisture shocks (|SPEI|>1.5) + temperature shocks |
+| R07b_spei_decomposed | ph_wet_spei | -0.05% | 0.25 | 0.851 | 34,286 |  |
+| R07b_spei_decomposed | ph_dry_spei | +0.52% | 0.52 | 0.324 | 34,286 |  |
+| R07b_spei_decomposed | ph_heatwave | +0.84% | 0.32 | 0.011 | 34,286 |  |
+| R07b_spei_decomposed | ph_cold | -0.37% | 0.55 | 0.507 | 34,286 |  |
+| R08_percentile_shocks | ph_any_pct | +0.02% | 0.15 | 0.910 | 34,286 | outside 10-90th percentile of 1991-2020 |
+| R09_max_abs_z | ph_max_abs_z_precip | +0.24% | 0.21 | 0.246 | 34,286 | Option B |
+| R09_max_abs_z | ph_max_abs_z_temp | +0.08% | 0.55 | 0.885 | 34,286 | Option B |
+| R10_mean_z | ph_mean_z_precip | +0.94% | 0.75 | 0.215 | 34,286 | continuous window-mean anomalies |
+| R10_mean_z | ph_mean_z_temp | +1.39% | 0.93 | 0.141 | 34,286 | continuous window-mean anomalies |
+| R11_winsorized | ph_any | -0.15% | 0.20 | 0.468 | 34,921 | no outlier trimming; prices winsorised at p1/p99 within commodity-year |
+| R12_level_iqr_trim | ph_any | -0.11% | 0.17 | 0.502 | 34,116 | literal pooled 3xIQR rule applied in addition |
+| R13_excl_near_gap | ph_any | -0.15% | 0.18 | 0.429 | 32,364 | drops 6 months on each side of the 2023-08..2025-05 gap |
+| R14_historical_only | ph_any | -0.19% | 0.19 | 0.318 | 31,404 | 2000-2023 web-portal segment |
+| R14b_api_only | ph_any | +0.97% | 0.52 | 0.070 | 2,882 | 2025-2026 API segment |
+| R15_excl_sweet_potato | ph_any | -0.12% | 0.17 | 0.466 | 33,612 |  |
+| R16_lagged_season | ph_any | -0.15% | 0.19 | 0.437 | 34,286 | adds previous season's exposure |
+| R16_lagged_season | ph_any_lag | -0.26% | 0.31 | 0.403 | 34,286 | adds previous season's exposure |
+| R17_first_difference | d_ph_any | -0.42% | 0.23 | 0.078 | 29,206 | month-to-month differences; FE: district + commodity x month |
+| R18_macro_controls | ph_any | -0.30% | 0.62 | 0.633 | 32,605 | commodity x calendar-month FE + commodity trends + annual macro controls; uses national time-series variation |
+| R18_macro_controls | ln_exchange_rate | +135.56% | 6.65 | 0.000 | 32,605 | commodity x calendar-month FE + commodity trends + annual macro controls; uses national time-series variation |
+| R18_macro_controls | ln_cpi | -33.55% | 18.82 | 0.080 | 32,605 | commodity x calendar-month FE + commodity trends + annual macro controls; uses national time-series variation |
+| R19_seasonal_fe | ph_any | -0.15% | 0.19 | 0.410 | 30,828 | market x commodity x calendar-month FE |
 
 Heat coefficient across the decomposed-model variants:
 
 | Specification | Term | Effect | SE | p | N | Note |
 |---|---|---|---|---|---|---|
-| H01_trends | ph_heatwave | +0.71% | 0.29 | 0.016 | 34,341 | market-specific linear trends |
-| H02_seasonal_fe | ph_heatwave | +0.63% | 0.34 | 0.069 | 30,815 | market x commodity x calendar-month FE |
-| H03_strict | ph_heatwave | +0.72% | 0.38 | 0.064 | 26,711 |  |
-| H04_threshold_1.0sd | ph_heatwave_10 | -0.13% | 0.23 | 0.586 | 34,341 |  |
-| H05_threshold_2.0sd | ph_heatwave_20 | +1.07% | 0.60 | 0.078 | 34,341 |  |
-| H06_lead_placebo_clean | ph_heatwave | +0.60% | 0.40 | 0.140 | 18,389 | adds next season's type-specific exposure; months before the next window opens |
-| H06_lead_placebo_clean | ph_heatwave_lead | +0.64% | 0.46 | 0.166 | 18,389 | adds next season's type-specific exposure; months before the next window opens |
-| H07_imported_onion_placebo | ph_heatwave | +1.77% | 0.66 | 0.010 | 7,164 |  |
-| H08_historical_only | ph_heatwave | +0.73% | 0.35 | 0.044 | 31,390 |  |
-| H09_excl_near_gap | ph_heatwave | +1.09% | 0.39 | 0.007 | 32,413 |  |
-| H10_heat_x_distance | ph_heatwave | +0.76% | 0.34 | 0.030 | 34,341 |  |
-| H10_heat_x_distance | heat_x_lndist | +0.46% | 0.34 | 0.185 | 34,341 |  |
+| H01_trends | ph_heatwave | +0.75% | 0.28 | 0.010 | 34,286 | market-specific linear trends |
+| H02_seasonal_fe | ph_heatwave | +0.65% | 0.34 | 0.061 | 30,828 | market x commodity x calendar-month FE |
+| H03_strict | ph_heatwave | +0.66% | 0.38 | 0.088 | 26,568 |  |
+| H04_threshold_1.0sd | ph_heatwave_10 | +0.02% | 0.22 | 0.946 | 34,286 |  |
+| H05_threshold_2.0sd | ph_heatwave_20 | +1.47% | 0.54 | 0.008 | 34,286 |  |
+| H06_lead_placebo_clean | ph_heatwave | +0.62% | 0.40 | 0.126 | 18,395 | adds next season's type-specific exposure; months before the next window opens |
+| H06_lead_placebo_clean | ph_heatwave_lead | +0.66% | 0.45 | 0.146 | 18,395 | adds next season's type-specific exposure; months before the next window opens |
+| H07_imported_onion_placebo | ph_heatwave | +1.77% | 0.66 | 0.010 | 7,159 |  |
+| H08_historical_only | ph_heatwave | +0.75% | 0.36 | 0.038 | 31,404 |  |
+| H09_excl_near_gap | ph_heatwave | +1.09% | 0.37 | 0.004 | 32,364 |  |
+| H10_heat_x_distance | ph_heatwave | +0.74% | 0.33 | 0.029 | 34,286 |  |
+| H10_heat_x_distance | heat_x_lndist | +0.50% | 0.34 | 0.140 | 34,286 |  |
 
 **What survives:** the null for the aggregate exposure (every sample, threshold, weather source, clustering choice and trend specification);
 the absence of onion/potato and distance heterogeneity; the pass-through elasticity.
 **What is fragile:** the heat coefficient (fails the imported-onion placebo); the inverted-U in the quadratic model
-(+1.50% (SE 0.52, p = 0.005); squared term -0.60% (SE 0.18, p = 0.001)) - the bin dummies that impose no functional form are jointly
-insignificant (p = 0.182); the first-difference estimate; the one-month-lag dip for potato.
+(+1.41% (SE 0.52, p = 0.008); squared term -0.56% (SE 0.18, p = 0.003)) - the bin dummies that impose no functional form are jointly
+insignificant (p = 0.219); the first-difference estimate; the one-month-lag dip for potato.
 
 ## Comparison with Letta, Montalbano & Pierre (2022) and the wider literature
 
@@ -201,7 +201,7 @@ insignificant (p = 0.182); the first-difference estimate; the one-month-lag dip 
 1. **No time-varying controls at the district level.** Monthly customs imports, district cold-storage capacity, the BBS food CPI and BBS
    district production could not be obtained. National series (exchange rate, CPI) are collinear with the commodity x month fixed effects and
    enter only the less-saturated specification R18.
-2. **Sample size is about 34,341, not the 100,000+ anticipated in the brief.** The expanded DAM file holds 126,932 rows across 13
+2. **Sample size is about 34,286, not the 100,000+ anticipated in the brief.** The expanded DAM file holds 126,932 rows across 13
    commodities and three price types; Paper 1's wholesale onion and potato series amount to 42,748 market-commodity-months.
 3. **Markets are effectively district towns** (220 markets in 64 districts), and the 2025-26 API markets cannot be linked to the historical
    market names, so they enter as separate units.

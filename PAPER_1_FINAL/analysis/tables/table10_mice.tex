@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\small
+\caption{Table 10. Multiple imputation (MICE, M = 20) versus complete-case estimates}\label{tab:mice}
+\begin{tabular}{lccccccccc}
+\toprule
+Model & Term & MICE coef. & MICE SE & MICE p & Frac. missing info & N (MICE) & Complete-case coef. & CC SE & N (CC) \\
+\midrule
+M1\_baseline & ph\_any & -0.0015 & 0.0017 & 0.388 & 0.016 & 35,618 & -0.0012 & 0.0017 & 34,286 \\
+M2\_decomposed & ph\_excess\_rain & -0.0020 & 0.0025 & 0.427 & 0.006 & 35,618 & -0.0019 & 0.0026 & 34,286 \\
+M2\_decomposed & ph\_drought & 0.0118 & 0.0097 & 0.228 & 0.027 & 35,618 & 0.0127 & 0.0102 & 34,286 \\
+M2\_decomposed & ph\_heatwave & 0.0079** & 0.0031 & 0.013 & 0.012 & 35,618 & 0.0084*** & 0.0031 & 34,286 \\
+M2\_decomposed & ph\_cold & -0.0033 & 0.0055 & 0.546 & 0.004 & 35,618 & -0.0033 & 0.0056 & 34,286 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Short internal gaps (at most 3 consecutive months, in months when at least 10 markets reported the commodity) imputed by chained equations; estimates pooled with Rubin's rules, Barnard-Rubin degrees of freedom. Same fixed effects and clustering as Table 2.\end{minipage}
+\end{table}
